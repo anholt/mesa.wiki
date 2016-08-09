@@ -8,7 +8,7 @@ Raspbian only supports vc4 on the Raspberry PI 2 and later.  The driver supports
 
 ## Enabling the driver (other distributions)
 
-There should be nothing specific to do to enable the driver on current Debian.
+There should be nothing specific to do to enable the driver on current Debian or Fedora.
 
 ## Building Mesa yourself
 
