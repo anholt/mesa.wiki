@@ -27,7 +27,7 @@ If all draw calls for the frame are with a glScissor() to only part of the scree
 
 ## Reducing memory bandwidth with glInvalidateFramebuffer().
 
-If we don't know who might use the contents of the framebuffer's depth or color in the future, then we have to store it for later.  If you use glInvalidateFramebuffer() before accessing the results of your rendering, then we can skip the store of the depth or color buffer.  **Note** that this is [unimplemented](https://github.com/anholt/mesa/issues/20#issuecomment-230379536).
+If we don't know who might use the contents of the framebuffer's depth or color in the future, then we have to store it for later.  If you use glInvalidateFramebuffer() before accessing the results of your rendering, then we can skip the store of the depth or color buffer.  **Note** that this is [unimplemented](https://github.com/anholt/mesa/issues/20).
 
 ## Avoid non-constant GLSL array indexing
 
