@@ -2,7 +2,7 @@ VC4 at the hardware level is a GLES 2.0 renderer.  However, along with GLES 2.0,
 
 ## 4-byte index buffers.
 
-GLES2.0, and VC4, don't have 4-byte index buffers.  To support them in VC4, we create a shadow copy of your index buffer with the indices truncated to 2 bytes.  This is incorrect (and will assertion fail in debug builds of Mesa) if any of the indices wer >65535.  To fix that, we would need to detect this case and rewrite the index buffer and vertex buffers to do a series of draws each with small indices and new vertex attrib bindings.
+GLES2.0, and VC4, don't have 4-byte index buffers.  To support them in VC4, we create a shadow copy of your index buffer with the indices truncated to 2 bytes.  This is incorrect (and will assertion fail in debug builds of Mesa) if any of the indices were >65535.  To fix that, we would need to detect this case and rewrite the index buffer and vertex buffers to do a series of draws each with small indices and new vertex attrib bindings.
 
 To avoid this problem, ensure that all index buffers are written using GL_UNSIGNED_SHORT, even at the cost of doing multiple draw calls with updated vertex attrib bindings.
 
