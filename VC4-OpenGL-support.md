@@ -13,7 +13,3 @@ The VC4 hardware has no support for occlusion queries.   GL 2.0 requires that yo
 ## Primitive mode
 
 VC4 doesn't support reducing triangles/quads/polygons to lines and points like desktop GL.  If front/back mode matched, we could rewrite the index buffer to the new primitive type, but we don't.  If front/back mode don't match, we would need to run the vertex shader in software, classify the prims, write new index buffers, and emit (possibly many) new draw calls to rasterize the new prims in the same order.
-
-## DDX/DDY
-
-There is no simple DDX/DDY support at the hardware level.  There may be the ability to do this with the MUL rotate hardware.  Progress at [this bug](https://github.com/anholt/mesa/issues/12)
