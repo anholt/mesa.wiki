@@ -75,6 +75,8 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
         flex bison python-mako \
         libxcb-dri3-dev libxcb-dri2-0-dev \
         libxcb-glx0-dev libx11-xcb-dev \
+        libxcb-present-dev libxcb-sync-dev \
+        libxshmfence-dev \
         libxdamage-dev libxext-dev libxfixes-dev \
         x11proto-dri2-dev x11proto-dri3-dev \
         x11proto-present-dev x11proto-gl-dev \
@@ -98,4 +100,7 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
     ./autogen.sh \
         --prefix=/usr \
         --libdir=/usr/lib/arm-linux-gnueabihf \
-        --with-log-dir=/var/log
+        --with-log-dir=/var/log \
+        --enable-install-setuid
+    make
+    sudo make install
