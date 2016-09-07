@@ -46,14 +46,13 @@ Edit `/boot/config.txt` to add:
 
     kernel=vmlinuz-KERNELVERSION
     devicetree=dtbs/KERNELVERSION/bcm2836-rpi-2-b.dtb # replace with the appropriate dtb for your board
+    avoid_warnings=2
 
 Edit `/boot/cmdline.txt` to add:
 
     cma=256M@512M 
 
-Now you should be able to reboot to the new kernel.  If there is any trouble, you want to use a serial console with the following appended to `/boot/cmdline.txt`:
-
-    earlyprintk console=ttyAMA0,115200 kgdboc=ttyAMA0,115200
+Now you should be able to reboot to the new kernel.  If there is any trouble, you will need a serial console for debug.
 
 ## libdrm
 
@@ -94,6 +93,9 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
     sudo make install
 
 ## X Server
+    # We're going to be using modesetting, so remove the fbturbo override.
+    sudo rm /usr/share/X11/xorg.conf.d/99-fbturbo.conf
+
     sudo apt-get install libepoxy-dev libpixman-1-dev
     git clone git://git.freedesktop.org/git/xorg/xserver
     cd xserver
