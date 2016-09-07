@@ -72,7 +72,6 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
 
 ## Mesa
 
-    # WARNING: Testing these instructions has only made it this far so far.
     sudo apt-get install \
         automake autoconf libtool \
         flex bison python-mako \
@@ -100,6 +99,7 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
     # We're going to be using modesetting, so remove the fbturbo override.
     sudo rm /usr/share/X11/xorg.conf.d/99-fbturbo.conf
 
+    # WARNING: Testing these instructions has only made it this far so far.
     sudo apt-get install libepoxy-dev libpixman-1-dev
     git clone git://git.freedesktop.org/git/xorg/xserver
     cd xserver
@@ -110,3 +110,11 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
         --enable-install-setuid
     make
     sudo make install
+
+## First tests
+    sudo reboot # Switch to new kernel and X Server.
+
+    sudo apt-get install mesa-utils
+    LIBGL_DEBUG=verbose glxinfo # Should report vc4 gallium renderer
+    glxgears # Should run at 60fps.
+    
