@@ -45,7 +45,7 @@ then:
 Edit `/boot/config.txt` to add:
 
     kernel=vmlinuz-KERNELVERSION
-    devicetree=dtbs/KERNELVERSION/bcm2836-rpi-2-b.dtb # replace with the appropriate dtb for your board
+    device_tree=dtbs/KERNELVERSION/bcm2836-rpi-2-b.dtb # replace with the appropriate dtb for your board
     avoid_warnings=2
 
 Edit `/boot/cmdline.txt` to add:
