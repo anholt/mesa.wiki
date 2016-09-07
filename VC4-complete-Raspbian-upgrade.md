@@ -102,6 +102,7 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
     # WARNING: Testing these instructions has only made it this far so far.
     sudo apt-get install \
         libepoxy-dev libpixman-1-dev \
+        libxkbfile-dev \
         libssl-dev \
         x11proto-bigreqs-dev x11proto-composite-dev \
         x11proto-dri2-dev x11proto-dri2-dev \
@@ -109,7 +110,7 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
         x11proto-input-dev x11proto-kb-dev \
         x11proto-randr-dev x11proto-render-dev \
         x11proto-record-dev x11proto-resource-dev \
-        x11proto-scrnsaver-dev
+        x11proto-scrnsaver-dev x11proto-video-dev \
         x11proto-xinerama-dev \
         x11proto-xcmisc-dev x11proto-xf86dri-dev \
         x11proto-xf86vidmode-dev 
