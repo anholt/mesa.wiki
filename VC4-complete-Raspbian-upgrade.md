@@ -6,6 +6,9 @@ Set your hostname and resize your partition, then:
 
     sudo apt-get update
     sudo apt-get dist-upgrade
+    
+    sudo apt-get install ccache
+    export PATH=/usr/lib/ccache:$PATH
 
 ## Building the kernel
 
@@ -62,14 +65,20 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
     ./autogen.sh \
         --prefix=/usr \
         --libdir=/usr/lib/arm-linux-gnueabihf
+    make
+    sudo make install
 
 ## Mesa
 
     sudo apt-get install \
         automake autoconf libtool \
         flex bison python-mako \
-        libxcb-dri3-dev libxcb-dri2-dev \
-        libxcb-glx0-dev
+        libxcb-dri3-dev libxcb-dri2-0-dev \
+        libxcb-glx0-dev libx11-xcb-dev \
+        libxdamage-dev libxext-dev libxfixes-dev \
+        x11proto-dri2-dev x11proto-dri3-dev \
+        x11proto-present-dev x11proto-gl-dev \
+        libexpat1-dev libudev-dev
     
     git clone git://anongit.freedesktop.org/mesa/mesa
     cd mesa
@@ -78,7 +87,7 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
         --libdir=/usr/lib/arm-linux-gnueabihf \
         --with-gallium-drivers=vc4 \
         --with-dri-drivers= \
-        -with-egl-platforms=x11,drm
+        --with-egl-platforms=x11,drm
     make
     sudo make install
 
@@ -89,4 +98,4 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
     ./autogen.sh \
         --prefix=/usr \
         --libdir=/usr/lib/arm-linux-gnueabihf \
-        
+        --with-log-dir=/var/log
