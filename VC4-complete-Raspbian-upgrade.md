@@ -94,7 +94,7 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
     sudo make install
 
 ## X Server
-    sudo apt-get install libepoxy-dev
+    sudo apt-get install libepoxy-dev libpixman-1-dev
     git clone git://git.freedesktop.org/git/xorg/xserver
     cd xserver
     ./autogen.sh \
