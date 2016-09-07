@@ -17,6 +17,7 @@ If you're interested in hacking on the Mesa driver, you'll want to build your ow
         libxext-dev \
         libxfixes-dev \
         python-mako \
+        x11proto-present-dev \
         x11proto-dri3-dev \
         x11proto-dri2-dev \
         x11proto-gl-dev
