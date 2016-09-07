@@ -100,7 +100,20 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
     sudo rm /usr/share/X11/xorg.conf.d/99-fbturbo.conf
 
     # WARNING: Testing these instructions has only made it this far so far.
-    sudo apt-get install libepoxy-dev libpixman-1-dev
+    sudo apt-get install \
+        libepoxy-dev libpixman-1-dev \
+        libssl-dev \
+        x11proto-bigreqs-dev x11proto-composite-dev \
+        x11proto-dri2-dev x11proto-dri2-dev \
+        x11proto-damage-dev x11proto-fixes-dev x11proto-fonts-dev \
+        x11proto-input-dev x11proto-kb-dev \
+        x11proto-randr-dev x11proto-render-dev \
+        x11proto-record-dev x11proto-resource-dev \
+        x11proto-scrnsaver-dev
+        x11proto-xinerama-dev \
+        x11proto-xcmisc-dev x11proto-xf86dri-dev \
+        x11proto-xf86vidmode-dev 
+
     git clone git://git.freedesktop.org/git/xorg/xserver
     cd xserver
     ./autogen.sh \
