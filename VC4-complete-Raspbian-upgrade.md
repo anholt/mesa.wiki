@@ -28,6 +28,65 @@ or
 Next, do the build.  Pick one of:
 
     make bcm2835_defconfig # Raspberry Pi 0/1
-    make multi_v7_defconfig # Raspberry Pi 2/3
-    make
+    make multi_v7_defconfig # Raspberry Pi 2
 
+then:
+
+    # kernel build deps
+    sudo apt-get install bc
+    make
+    # WARNING: Testing these instructions has only made it this far so far.
+    sudo make zinstall modules_install dtbs_install
+    echo KERNELVERSION is `make kernelrelease 2> /dev/null`
+
+Edit `/boot/config.txt` to add:
+
+    kernel=vmlinuz-KERNELVERSION
+    devicetree=dtbs/KERNELVERSION/bcm2836-rpi-2-b.dtb # replace with the appropriate dtb for your board
+
+Edit `/boot/cmdline.txt` to add:
+
+    cma=256M@512M 
+
+Now you should be able to reboot to the new kernel.  If there is any trouble, you want to use a serial console with the following appended to `/boot/cmdline.txt`:
+
+    earlyprintk console=ttyAMA0,115200 kgdboc=ttyAMA0,115200
+
+## libdrm
+
+Until Raspbian gets its libdrm updated, we need to build it ourselves.
+
+    sudo apt-get install xutils-dev libpthread-stubs0-dev
+    git clone git://anongit.freedesktop.org/mesa/drm
+    cd drm
+    ./autogen.sh \
+        --prefix=/usr \
+        --libdir=/usr/lib/arm-linux-gnueabihf
+
+## Mesa
+
+    sudo apt-get install \
+        automake autoconf libtool \
+        flex bison python-mako \
+        libxcb-dri3-dev libxcb-dri2-dev \
+        libxcb-glx0-dev
+    
+    git clone git://anongit.freedesktop.org/mesa/mesa
+    cd mesa
+    ./autogen.sh \
+        --prefix=/usr \
+        --libdir=/usr/lib/arm-linux-gnueabihf \
+        --with-gallium-drivers=vc4 \
+        --with-dri-drivers= \
+        -with-egl-platforms=x11,drm
+    make
+    sudo make install
+
+## X Server
+    sudo apt-get install libepoxy-dev
+    git clone git://git.freedesktop.org/git/xorg/xserver
+    cd xserver
+    ./autogen.sh \
+        --prefix=/usr \
+        --libdir=/usr/lib/arm-linux-gnueabihf \
+        
