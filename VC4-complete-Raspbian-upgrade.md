@@ -33,12 +33,15 @@ Next, do the build.  Pick one of:
     make bcm2835_defconfig # Raspberry Pi 0/1
     make multi_v7_defconfig # Raspberry Pi 2
 
+    # kernel build deps
+    sudo apt-get install bc libncurses5-dev
+
+    # We need to enable "General setup" -> "Namespaces support" for systemd-hostnamed
+    make menuconfig
+
 then:
 
-    # kernel build deps
-    sudo apt-get install bc
     make
-    # WARNING: Testing these instructions has only made it this far so far.
     sudo make zinstall modules_install dtbs_install
     echo KERNELVERSION is `make kernelrelease 2> /dev/null`
 
@@ -69,6 +72,7 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
 
 ## Mesa
 
+    # WARNING: Testing these instructions has only made it this far so far.
     sudo apt-get install \
         automake autoconf libtool \
         flex bison python-mako \
