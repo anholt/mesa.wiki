@@ -123,8 +123,8 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
     (cd randrproto && ./autogen.sh --prefix=/usr && make && sudo make install)
 
     # Raspbian is missing libxfont2.
-    git clone git://git.freedesktop.org/git/xorg/lib/libxfont
-    (cd libxfont && ./autogen.sh --prefix=/usr --libdir=/usr/lib/arm-linux-gnueabihf && make && sudo make install)
+    git clone git://git.freedesktop.org/git/xorg/lib/libXfont
+    (cd libXfont && ./autogen.sh --prefix=/usr --libdir=/usr/lib/arm-linux-gnueabihf && make && sudo make install)
 
     git clone git://git.freedesktop.org/git/xorg/xserver
     cd xserver
