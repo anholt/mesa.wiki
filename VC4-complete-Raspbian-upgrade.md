@@ -61,7 +61,9 @@ Now you should be able to reboot to the new kernel.  If there is any trouble, yo
 
 Until Raspbian gets its libdrm updated, we need to build it ourselves.
 
-    sudo apt-get install xutils-dev libpthread-stubs0-dev
+    sudo apt-get install \
+        xutils-dev libpthread-stubs0-dev \
+        automake autoconf libtool \
     git clone git://anongit.freedesktop.org/mesa/drm
     cd drm
     ./autogen.sh \
@@ -73,7 +75,6 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
 ## Mesa
 
     sudo apt-get install \
-        automake autoconf libtool \
         flex bison python-mako \
         libxcb-dri3-dev libxcb-dri2-0-dev \
         libxcb-glx0-dev libx11-xcb-dev \
