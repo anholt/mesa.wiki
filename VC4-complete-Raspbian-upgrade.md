@@ -115,6 +115,17 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
         x11proto-xcmisc-dev x11proto-xf86dri-dev \
         x11proto-xf86vidmode-dev 
 
+    # Raspbian needs its protos updated
+    git clone git://git.freedesktop.org/git/xorg/proto/xproto
+    (cd xproto && ./autogen.sh --prefix=/usr && make && sudo make install)
+
+    git clone git://git.freedesktop.org/git/xorg/proto/randrproto
+    (cd randrproto && ./autogen.sh --prefix=/usr && make && sudo make install)
+
+    # Raspbian is missing libxfont2.
+    git clone git://git.freedesktop.org/git/xorg/lib/libxfont
+    (cd libxfont && ./autogen.sh --prefix=/usr --libdir=/usr/lib/arm-linux-gnueabihf && make && sudo make install)
+
     git clone git://git.freedesktop.org/git/xorg/xserver
     cd xserver
     ./autogen.sh \
