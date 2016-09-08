@@ -99,11 +99,10 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
     # We're going to be using modesetting, so remove the fbturbo override.
     sudo rm /usr/share/X11/xorg.conf.d/99-fbturbo.conf
 
-    # WARNING: Testing these instructions has only made it this far so far.
     sudo apt-get install \
         libepoxy-dev libpixman-1-dev \
         libfontenc-dev libxkbfile-dev \
-        libssl-dev \
+        libpciaccess-dev libssl-dev \
         x11proto-bigreqs-dev x11proto-composite-dev \
         x11proto-dri2-dev x11proto-dri2-dev \
         x11proto-damage-dev x11proto-fixes-dev x11proto-fonts-dev \
