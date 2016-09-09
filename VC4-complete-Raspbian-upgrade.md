@@ -136,6 +136,10 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
     make
     sudo make install
 
+    # Build the evdev driver, since it's not included in the server.
+    git clone git://git.freedesktop.org/git/xorg/driver/xf86-input-evdev
+    (cd xf86-input-evdev/ && ./autogen.sh --prefix=/usr --libdir=/usr/lib/arm-linux-gnueabihf && make && sudo make install)
+
 ## First tests
     sudo reboot # Switch to new kernel and X Server.
 
