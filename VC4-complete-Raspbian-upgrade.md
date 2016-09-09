@@ -101,7 +101,7 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
     sudo rm /usr/share/X11/xorg.conf.d/99-fbturbo.conf
 
     sudo apt-get install \
-        libepoxy-dev libpixman-1-dev \
+        libepoxy-dev libevdev-dev libpixman-1-dev \
         libfontenc-dev libxkbfile-dev \
         libpciaccess-dev libssl-dev \
         x11proto-bigreqs-dev x11proto-composite-dev \
