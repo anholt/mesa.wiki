@@ -19,8 +19,8 @@ This will get you git master, which what is trending toward being the next relea
 
     git remote add anholt git@github.com:anholt/linux.git
     git fetch anholt
-    git checkout -b drm-vc4-fixes  # The current set of VC4 fixes to be merged to the next kernel release
-    git checkout -b drm-vc4-next  # The current set of VC4 changed to be merged to the kernel after the next release.
+    git checkout -b drm-vc4-fixes anholt/drm-vc4-fixes # The current set of VC4 fixes to be merged to the next kernel release
+    git checkout -b drm-vc4-next anholt/drm-vc4-next # The current set of VC4 changed to be merged to the kernel after the next release.
 
 or
 
