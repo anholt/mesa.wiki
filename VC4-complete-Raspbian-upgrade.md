@@ -106,7 +106,7 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
         libfontenc-dev libxkbfile-dev \
         libpciaccess-dev libssl-dev \
         x11proto-bigreqs-dev x11proto-composite-dev \
-        x11proto-dri2-dev x11proto-dri2-dev \
+        x11proto-dri2-dev x11proto-dri3-dev \
         x11proto-damage-dev x11proto-fixes-dev x11proto-fonts-dev \
         x11proto-input-dev x11proto-kb-dev \
         x11proto-randr-dev x11proto-render-dev \
