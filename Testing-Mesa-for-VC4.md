@@ -7,13 +7,13 @@ Mesa has several sets of regression tests used on it, to ensure that we continue
 Once you build piglit, you can test it for vc4 using
 
     ./piglit-run.py gpu -o results/vc4
-    ./piglit-summary-html --overwrite summary/mysum results/vc4
+    ./piglit-summary-html.py --overwrite summary/mysum results/vc4
     firefox summary/mysum/index.html
 
 This will show many testcase failures.  We don't have any expected-fail tag for tests, so most developers only use piglit for regression testing.  Do the baseline above, edit and install Mesa, and then:
 
     ./piglit-run.py gpu -o results/vc4-with-change
-    ./piglit-summary-html --overwrite summary/mysum results/vc4 results/vc4-with-change
+    ./piglit-summary-html.py --overwrite summary/mysum results/vc4 results/vc4-with-change
     firefox summary/mysum/changes.html
 
 ## Unit tests.
