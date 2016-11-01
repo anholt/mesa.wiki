@@ -1,5 +1,7 @@
 These are instructions for a complete replacement of the system's kernel, Mesa, and X Server on Raspbian Jessie (2016-05-27 desktop image) with upstream, for testing the current driver stack.
 
+You do not need these instructions just to use the driver.  Raspbian ships with the driver and it can be enabled with raspi-config.  And if you want to just update the kernel, or Mesa, or the X Server, any of those should be individually installable without complete replacement.
+
 ## First boot
 
 Set your hostname and resize your partition, then:
