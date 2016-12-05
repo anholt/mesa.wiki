@@ -13,7 +13,7 @@ VC4 is a tiled renderer, chopping the screen into 64x64 (non-MSAA) or 32x32 (MSA
 - (GPU) Run all draw calls collecting vertex data
 - (GPU) For each tile covered by a draw call's primitive.
   - Emit state packets to the list to update it to the current draw call's state.
-  - Emit a primitive description.into the tile's draw call list.
+  - Emit a primitive description into the tile's draw call list.
 
 Tiled rendering avoids the need for large render target caches, at the expense of increasing the cost of vertex processing.  Unlike some tiled renderers, VC4 has no non-tiled rendering mode.
 
