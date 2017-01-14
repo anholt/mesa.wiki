@@ -10,9 +10,13 @@ If you're interested in hacking on the Mesa driver, you'll want to build your ow
         libexpat1-dev \
         libudev-dev \
         libx11-xcb-dev \
+        libxcb-dri3-dev \
         libxcb-dri2-0-dev \
         libxcb-glx0-dev \
         libxcb-xfixes0-dev \
+        libxcb-present-dev \
+        libxcb-sync-dev \
+        libxshmfence-dev \
         libxdamage-dev \
         libxext-dev \
         libxfixes-dev \
