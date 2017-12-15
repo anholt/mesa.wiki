@@ -41,8 +41,8 @@ Once you've installed your local copy, you can run an application with it by pre
 
     exec env \
         LD_LIBRARY_PATH=$HOME/prefix/lib \
-        LIBGL_DRIVERS_PATH=$HOME/lib \
-        GBM_DRIVERS_PATH=$HOME/lib \
+        LIBGL_DRIVERS_PATH=$HOME/prefix/lib \
+        GBM_DRIVERS_PATH=$HOME/prefix/lib \
         $@
 
 Some developers go further and add `$HOME/mesa/lib` to these paths so that they can skip the `make install` step.
