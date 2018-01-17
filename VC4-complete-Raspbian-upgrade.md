@@ -65,7 +65,7 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
 
     sudo apt-get install \
         xutils-dev libpthread-stubs0-dev \
-        automake autoconf libtool \
+        automake autoconf libtool
     git clone git://anongit.freedesktop.org/mesa/drm
     cd drm
     ./autogen.sh \
