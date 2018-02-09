@@ -1,4 +1,4 @@
-Most of my Raspberry Pi Mesa development is done on an x86_64 system, into an NFS root (`/home/rpi2`).  Here is what I hope will be enough information for others to (more or less) replicate what I've done.
+Most of my Raspberry Pi Mesa development is done on an x86_64 system, into an NFS root (`/home/rpi2`).  Here is what I hope will be enough information for others to (more or less) replicate what I've done.  I'm assuming you've already got the vc4 driver working in your distribution.
 
 Install the cross tools:
 ```
