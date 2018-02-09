@@ -5,7 +5,7 @@ Install the cross tools:
 sudo apt-get install gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf ccache pkg-config
 ```
 
-Note that this will build for armv7, not the v6 hard-float of Raspbian!  I've had terrible luck building anything with the rpi-tools v6hf cross toolchain.
+Note that this will build for armv7, not the v6 hard-float of Raspbian!  While we're going to be building against armv7 libs on the host, I've still had luck running these binaries on Raspbian installs.  I wish I had a solution using rpi-tools armv6hf cross compiler, but I've never managed to get everything to build with them.
 
 Create a meson cross file.  Some day debian will include these in the distro, but not yet.  Here's mine (`$HOME/src/rpi2/cross`):
 ```
