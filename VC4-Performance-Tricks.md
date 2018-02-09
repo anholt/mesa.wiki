@@ -36,7 +36,7 @@ In VC4 the only non-constant-index array access supported in hardware is uniform
     if (index == 0)
          return array[0]
     else if (index == 1)
-        return array[0]
+        return array[1]
     etc.
 
 This is very expensive as we probably have to execute every branch of every IF statement due to it being a SIMD machine.  So, it is recommended (if you can) to avoid non-uniform non-constant array indexing.
