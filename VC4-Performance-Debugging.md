@@ -25,3 +25,24 @@ If you want to see the whole system's stalls for a period of time (very useful!)
 At exit, you'll have perf.data in the current directory. You can print out the results with
 
     perf report | less
+
+## Debugging for GPU fully busy
+
+As of Linux kernel 4.17 (or linux-next until that is released) and Mesa 18.1 (or master until that is released), we now expose the hardware's performance counters in OpenGL.  Install apitrace, and trace your application with:
+
+```
+    apitrace trace <application>          # for GLX applications
+    apitrace trace -a egl <application>   # for EGL applications
+````
+
+Once you've captured a trace, you can see what counters are available and replay it while looking while looking at some of those counters:
+
+````
+    apitrace replay <application>.trace --list-metrics
+
+    apitrace replay <application>.trace --pdraw=GL_AMD_performance_monitor:QPU-total-clk-cycles-vertex-coord-shading
+````
+
+Multiple counters can be captured at once with commas separating them.  
+
+Once you've found what draw calls are surprisingly expensive in one of the counters, you can work out which ones they were at the GL level by opening the trace up in qapitrace and using ^-G to jump to that call number and ^-L to look up the GL state at that call.
