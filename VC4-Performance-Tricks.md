@@ -19,7 +19,7 @@ Tiled rendering avoids the need for large render target caches, at the expense o
 
 ## Reducing memory bandwidth by clearing.
 
-Even if your drawing is going to cover the entire render target, it's more efficient for VC4 if you emit a glClear() of the color and depth buffers.  This means we can skip the load of the previous state from memory, in favor of a cheap memset() of the tile buffer before we start running the draw calls.
+Even if your drawing is going to cover the entire render target, it's more efficient for VC4 if you emit a glClear() of the color and depth buffers.  This means we can skip the load of the previous state from memory, in favor of a cheap GPU-side memset() of the tile buffer before we start running the draw calls.
 
 ## Reducing memory bandwidth with scissoring.
 
