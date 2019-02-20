@@ -42,3 +42,22 @@ In VC4 the only non-constant-index array access supported in hardware is uniform
 This is very expensive as we probably have to execute every branch of every IF statement due to it being a SIMD machine.  So, it is recommended (if you can) to avoid non-uniform non-constant array indexing.
 
 Note that if you do variable indexing within a bounded loop that Mesa can unroll, that can actually count as constant indexing.
+
+
+## Increasing GPU memory
+
+### Increase CMA pool size
+The memory for the VC4 driver is allocated from the standard Linux cma pool. The size of this pool defaults to 64 MB, to increase this, pass an additional parameter on the kernel command line:
+
+Edit `cmdline.txt` to include
+
+    cma=256M@256M
+
+`cmdline.txt` is a single line with whitespace separated parameters.
+
+The first value is the size of the pool and the second parameter is the start address of the pool. The pool size can be increased further, but it must fit into the memory, so size + start address must be below 1024M (Pi 2, 3, 3+) or 512M (Pi B, B+, Zero, Zero W). Also this reduces the memory available to Linux.
+
+### Decrease firmware memory
+The firmware allocates a fixed chunk of memory before booting Linux. If firmware functions are not required, this amount can be reduced.
+
+In `config.txt` edit `gpu_mem` to 16, if you do not need video decoding, edit `gpu_mem` to 64 if you need video decoding.
