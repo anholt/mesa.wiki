@@ -81,7 +81,8 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
         libxcb-dri3-dev libxcb-dri2-0-dev \
         libxcb-glx0-dev libx11-xcb-dev \
         libxcb-present-dev libxcb-sync-dev \
-        libxshmfence-dev \
+        libxxf86vm-dev libxshmfence-dev \
+        libxrandr-dev \
         libxdamage-dev libxext-dev libxfixes-dev \
         x11proto-dri2-dev x11proto-dri3-dev \
         x11proto-present-dev x11proto-gl-dev \
