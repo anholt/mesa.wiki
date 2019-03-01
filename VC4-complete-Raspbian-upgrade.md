@@ -64,20 +64,20 @@ Now you should be able to reboot to the new kernel.  If there is any trouble, yo
 Until Raspbian gets its libdrm updated, we need to build it ourselves.
 
     sudo apt-get install \
-        xutils-dev libpthread-stubs0-dev \
-        automake autoconf libtool
+        xutils-dev libpthread-stubs0-dev ninja-build
+    pip3 install meson
     git clone git://anongit.freedesktop.org/mesa/drm
     cd drm
-    ./autogen.sh \
+    meson build \
         --prefix=/usr \
         --libdir=/usr/lib/arm-linux-gnueabihf
-    make
-    sudo make install
+    ninja -C build
+    sudo -E ninja -C build install
 
 ## Mesa
 
     sudo apt-get install \
-        flex bison python-mako \
+        flex bison python3-mako \
         libxcb-dri3-dev libxcb-dri2-0-dev \
         libxcb-glx0-dev libx11-xcb-dev \
         libxcb-present-dev libxcb-sync-dev \
@@ -85,18 +85,20 @@ Until Raspbian gets its libdrm updated, we need to build it ourselves.
         libxdamage-dev libxext-dev libxfixes-dev \
         x11proto-dri2-dev x11proto-dri3-dev \
         x11proto-present-dev x11proto-gl-dev \
+        x11proto-xf86vidmode-dev \
         libexpat1-dev libudev-dev gettext
     
     git clone git://anongit.freedesktop.org/mesa/mesa
     cd mesa
-    ./autogen.sh \
+    meson build \
         --prefix=/usr \
         --libdir=/usr/lib/arm-linux-gnueabihf \
-        --with-gallium-drivers=vc4 \
-        --with-dri-drivers= \
-        --with-egl-platforms=x11,drm
-    make
-    sudo make install
+        -Dbuildtype=release \
+        -Dplatforms=x11,drm,surfaceless \
+        -Ddri-drivers= \
+        -Dgallium-drivers=vc4,v3d
+    ninja -C build \
+    sudo -E ninja -C build install
 
 ## X Server
     # We're going to be using modesetting, so remove the fbturbo override.
