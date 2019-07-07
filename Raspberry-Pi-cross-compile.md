@@ -2,7 +2,7 @@ Most of my Raspberry Pi Mesa development is done on an x86_64 system, into an NF
 
 Install the cross tools:
 ```
-sudo apt-get install gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf ccache pkg-config
+sudo apt-get install gcc-arm-linux-gnueabihf g++-arm-linux-gnueabihf ccache pkg-config-arm-linux-gnueabihf
 ```
 
 Note that this will build for armv7, not the v6 hard-float of Raspbian!  While we're going to be building against armv7 libs on the host, I've still had luck running these binaries on Raspbian installs.  I wish I had a solution using rpi-tools armv6hf cross compiler, but I've never managed to get everything to build with them.
