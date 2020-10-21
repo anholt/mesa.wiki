@@ -1,1 +1,1 @@
-Welcome to the mesa wiki!
+This wiki is dead.  See [docs.mesa3d.org](https://docs.mesa3d.org/) for VC4 driver documentation.
